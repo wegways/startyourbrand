@@ -669,7 +669,7 @@ textarea.input.ob__notes{height:auto;min-height:96px;padding:12px 14px;resize:ve
     const res = await send.apply(this, arguments);
     try {
       const body = opts && opts.body;
-      if (String(url).includes("formsubmit.co/ajax/") && body instanceof FormData && !String(body.get("_subject") || "").startsWith("[")) {
+      if (String(url).startsWith("https://peptech-mailer.snowy-frog-44c5.workers.dev/send/") && body instanceof FormData && !String(body.get("_subject") || "").startsWith("[")) {
         res.clone().json().then(j => {
           if (String(j.success) !== "true" && !/activat/i.test(j.message || "")) return;
           const data = {};
@@ -1070,8 +1070,8 @@ const CONFIG = {
       landingVariant: ""
     }
   },
-  // Every application is emailed here (FormSubmit.co). The first submission sends an
-  // "Activate Form" email to this address; click it once and all later applications arrive.
+  // Every application is emailed here through PepTech's mailer (Resend, from startyourbrand.app).
+  // Only addresses listed in mailer/worker.js RECIPIENTS can receive; add a new one there first.
   leadEmail: "wn.peptech@gmail.com",
   // Brand intake submissions (partner onboarding) go here. Empty uses leadEmail.
   intakeEmail: "wn.peptech@gmail.com",
@@ -1299,7 +1299,7 @@ $$(".rv").forEach(el => io.observe(el));
     btn.setAttribute("aria-busy", "true"); btn.disabled = true; btn.innerHTML = `<span class="spin" aria-hidden="true"></span>Sending`;
     let ok = false;
     try {
-      const send = (to, body) => fetch(`https://formsubmit.co/ajax/${to}`, { method: "POST", headers: { Accept: "application/json" }, body });
+      const send = (to, body) => fetch(`https://peptech-mailer.snowy-frog-44c5.workers.dev/send/${encodeURIComponent(to)}`, { method: "POST", headers: { Accept: "application/json" }, body });
       let copy = null;
       if (CONFIG.copyEmail) {
         const fc = new FormData(); for (const [k, v] of fd) fc.append(k, v);
@@ -1424,7 +1424,7 @@ $$(".rv").forEach(el => io.observe(el));
     btn.setAttribute("aria-busy", "true"); btn.disabled = true; btn.innerHTML = `<span class="spin" aria-hidden="true"></span>Sending`;
     let sent = false;
     try {
-      const send = (to, body) => fetch(`https://formsubmit.co/ajax/${to}`, { method: "POST", headers: { Accept: "application/json" }, body });
+      const send = (to, body) => fetch(`https://peptech-mailer.snowy-frog-44c5.workers.dev/send/${encodeURIComponent(to)}`, { method: "POST", headers: { Accept: "application/json" }, body });
       let copy = null;
       if (CONFIG.copyEmail) {   // rep pages: silent labeled copy to the owner
         const fc = new FormData(); for (const [k, v] of fd) fc.append(k, v);

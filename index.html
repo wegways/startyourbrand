@@ -655,6 +655,39 @@ textarea.input.ob__notes{height:auto;min-height:96px;padding:12px 14px;resize:ve
 .aff__done p a{color:var(--teal-ink);font-weight:600}
 .aff__done p{margin:10px auto 0;max-width:44ch;color:var(--muted);font-size:17px}
 /*aff:end*/
+/*sb:start*/
+/* "Start your brand" parts: name preview, stores, quick application. Uses the page's own colors, .btn and .input */
+.sb-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px clamp(32px,5vw,72px);align-items:center;padding-block:clamp(28px,4.5vw,64px) clamp(12px,2vw,24px)}
+.sb-hero h1{font-size:clamp(40px,5.4vw,70px);line-height:1.06;letter-spacing:-.035em}
+.sb-copy{grid-column:1;align-self:end}.sb-lead{margin-top:20px;font-size:clamp(18px,1.6vw,21px);line-height:1.5;color:var(--ink-2);max-width:34ch}
+.sb-name{margin-top:28px}.sb-name label,.sb-f>label,.sb-f legend{display:block;font-weight:600;font-size:16px;line-height:1.4;margin-bottom:10px;padding:0}
+.sb-name .input{height:58px;font-size:20px;font-weight:500;max-width:440px}
+.sb-go{grid-column:1;align-self:start}.sb-go .btn{min-height:52px;padding:0 26px;font-size:17px}.sb-price{margin-top:14px;color:var(--ink-2)}.sb-price strong{color:var(--ink)}
+.sb-stage{margin:0;grid-column:2;grid-row:1/3;background:var(--mist);border-radius:20px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;align-items:end;padding:6% 3% 4%}
+.sb-stage p{grid-column:1/-1;text-align:center;font-size:14px;color:var(--muted);padding-top:12px}
+.sb-prod{position:relative}.sb-prod img{width:100%;height:auto;mix-blend-mode:multiply}
+.sb-tag{position:absolute;display:grid;place-content:center;text-align:center;color:#1D2B57;font-weight:700;line-height:1.02;letter-spacing:-.03em;overflow:hidden}.sb-tag span{display:block;white-space:nowrap}
+.sb-tag--serum{left:35%;top:47%;width:30%;height:37%}.sb-tag--bottle{left:23%;top:38%;width:48%;height:46%}
+.sb-stores ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
+.sb-stores img{width:100%;height:auto;aspect-ratio:9/14;object-fit:cover;object-position:top;border-radius:18px;box-shadow:0 0 0 1px rgba(0,0,0,.07),0 18px 36px -18px rgba(30,33,42,.35)}
+.sb-stores h3{font-size:20px;margin-top:18px}.sb-stores li p{font-size:16px;color:var(--muted);margin-top:4px}
+.sb-apply{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:36px clamp(32px,6vw,88px);align-items:start}.sb-apply h2{font-size:clamp(32px,4.2vw,52px)}
+.sb-steps{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:18px;counter-reset:s}.sb-steps li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:12px;color:var(--ink-2);max-width:40ch}.sb-steps li::before{content:counter(s);font-weight:600;color:var(--teal-ink);font-size:20px;line-height:1.35}.sb-steps strong{display:block;color:var(--ink)}
+.sb-card{background:#fff;border-radius:18px;padding:clamp(22px,3.2vw,40px);box-shadow:0 0 0 1px rgba(0,0,0,.05),0 20px 40px -24px rgba(30,33,42,.3);scroll-margin-top:84px}#start{scroll-margin-top:24px}
+.sb-card h3{font-size:24px;outline:none}.sb-card h3+*{margin-top:24px}.sb-card fieldset{border:0;padding:0;min-width:0;margin-inline:0}
+.sb-f{margin-bottom:26px}.sb-f small{font-weight:400;font-size:15px;color:var(--muted)}.sb-f .input{height:52px;font-size:17px}
+.sb-opts{display:flex;flex-wrap:wrap;gap:10px}.sb-opts label{position:relative;cursor:pointer}.sb-opts input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0;width:100%;height:100%}
+.sb-opts span{display:flex;align-items:center;min-height:46px;padding:8px 17px;border:1px solid var(--line-2);border-radius:var(--radius);font-weight:500;font-size:16px;line-height:1.3;transition:background .15s,border-color .15s}
+.sb-opts label:hover span{border-color:var(--ink-2)}.sb-opts :checked+span{background:var(--teal-ink);border-color:var(--teal-ink);color:#fff}.sb-opts :focus-visible+span{outline:2px solid var(--teal);outline-offset:3px}
+.sb-two{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.sb-row{display:flex;gap:12px;flex-wrap:wrap}
+.sb-err{margin-top:8px;font-size:15px;color:var(--danger)}.sb-fine{font-size:15px;line-height:1.5;color:var(--muted);margin-top:18px}.sb-done p{margin-top:14px;max-width:46ch}.sb-hp{position:absolute;left:-9999px}
+.sb-faq{margin:clamp(56px,7vw,88px) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,4vw,56px)}.sb-faq dt{font-weight:600;font-size:18px;letter-spacing:-.015em;line-height:1.35}.sb-faq dd{margin:8px 0 0;color:var(--ink-2)}
+@media (max-width:860px){
+  .sb-hero,.sb-apply,.sb-faq{grid-template-columns:minmax(0,1fr)}.sb-hero{gap:20px}.sb-stage{grid-column:1;grid-row:auto}.sb-lead{margin-top:14px}.sb-name{margin-top:20px}.sb-name .input{max-width:none}.sb-go .btn{width:100%}.sb-price{text-align:center}
+  .sb-stores ul{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--gutter)*-1);padding:4px var(--gutter) 24px;scroll-padding-inline:var(--gutter)}.sb-stores li{flex:0 0 72%;scroll-snap-align:start}
+}
+@media (max-width:480px){.sb-two{grid-template-columns:1fr}.sb-row .btn{flex:1}}
+/*sb:end*/
 </style>
 <script>
 /* PepTech only: every form that emails successfully is also saved to the affiliate dashboard (peptech-affiliates.netlify.app).
@@ -752,11 +785,26 @@ textarea.input.ob__notes{height:auto;min-height:96px;padding:12px 14px;resize:ve
   <div class="wrap nav__in">
     <a class="logo wm" href="./" aria-label="PepTech home"><span class="wm__a">Pep</span><span class="wm__b">Tech</span></a>
             <!--aff:start--><a class="btn btn--sm btn--ghost nav__aff" href="#affiliate">Become an affiliate</a><!--aff:end-->
-    <a class="btn btn--sm btn--call" href="#onboard" data-cta="nav">Send brand details</a>
+    <a class="btn btn--sm btn--call" href="#start" data-cta="nav">Apply</a>
   </div>
 </header>
 
 <main id="top">
+<!--sb:start-->
+  <section class="wrap sb-hero" aria-label="Start your brand">
+  <div class="sb-copy">
+    <h1>Put your name on it. We’ll build the rest.</h1>
+    <p class="sb-lead">We build your brand and your store, then run the business behind it.</p>
+    <div class="sb-name"><label for="sb-brand">Type your brand name</label><input class="input" id="sb-brand" form="sb-form" name="sb-brand" maxlength="28" autocomplete="organization" placeholder="Your brand" enterkeyhint="done"></div>
+  </div>
+  <figure class="sb-stage" aria-hidden="true">
+    <div class="sb-prod"><img src="assets/apply/serum.webp" alt="" width="640" height="640"><div class="sb-tag sb-tag--serum"></div></div>
+    <div class="sb-prod"><img src="assets/apply/bottle.webp" alt="" width="640" height="640"><div class="sb-tag sb-tag--bottle"></div></div>
+    <p>A quick preview. We design your real label with you.</p>
+  </figure>
+  <div class="sb-go"><a class="btn" href="#start">Apply to start</a><p class="sb-price"><strong>$5,000</strong> one-time launch</p></div>
+  </section>
+<!--sb:end-->
 <!--aff:start-->
   <section class="section section--tight" id="paths" aria-labelledby="pathsTitle">
     <div class="wrap">
@@ -771,12 +819,12 @@ textarea.input.ob__notes{height:auto;min-height:96px;padding:12px 14px;resize:ve
           <p class="way__lead">We build your brand and run the business behind it.</p>
           <ul class="way__list">
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Your logo on the full product line</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>A branded store connected to your website</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>An online store in your brand</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Inventory, fulfillment and shipping handled</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>Affiliate sales built into your brand</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>A dedicated partner manager</li>
           </ul>
-          <a class="btn btn--call way__cta" href="#build">Start your brand <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--call way__cta" href="#start">Start your brand <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </article>
         <article class="way way--dark">
           <p class="way__k mono">02 &middot; Become an affiliate</p>
@@ -796,6 +844,60 @@ textarea.input.ob__notes{height:auto;min-height:96px;padding:12px 14px;resize:ve
   </section>
 
 <!--aff:end-->
+<!--sb:start-->
+  <section class="section sb-stores" id="stores"><div class="wrap">
+    <div class="section__head"><h2>Stores we’ve built</h2><p>These are our own brands. Yours gets its own name, look and store.</p></div>
+  <ul>
+    <li><img src="assets/apply/store-zuhaya.webp" alt="Zuhaya store on a phone, with its hair and skin care line" width="640" height="1138" loading="lazy"><h3>Zuhaya</h3><p>Hair and skin care. <a href="https://zuhaya.com" target="_blank" rel="noopener">See the site</a></p></li>
+    <li><img src="assets/apply/store-herglow.webp" alt="Her Glow store on a phone, with its shampoo and serum" width="640" height="1138" loading="lazy"><h3>Her Glow</h3><p>Hair and skin care. <a href="https://herglowcollection.com" target="_blank" rel="noopener">See the site</a></p></li>
+    <li><img src="assets/apply/store-glutashop.webp" alt="Gluta store design on a phone, with its amber spray bottle" width="640" height="1138" loading="lazy"><h3>Gluta</h3><p>Designed, not open yet.</p></li>
+  </ul>
+  </div></section>
+  <section class="section section--mist" id="start"><div class="wrap">
+  <div class="sb-apply">
+  <div>
+    <h2>Apply in about a minute</h2>
+    <ol class="sb-steps">
+      <li><div><strong>You apply</strong>No website or logo needed.</div></li>
+      <li><div><strong>We talk</strong>We go over your idea, what’s included and the full cost.</div></li>
+      <li><div><strong>We build it</strong>We start once you’ve agreed to the plan.</div></li>
+    </ol>
+  </div>
+  <div class="sb-card">
+    <form id="sb-form" novalidate>
+      <div id="sb-s1">
+        <h3 tabindex="-1">About your brand</h3>
+        <fieldset class="sb-f" data-need="sell"><legend>What do you want to sell?</legend><div class="sb-opts" data-name="sell" data-o="Skincare|Hair care|Research products|Something else|Not sure yet"></div></fieldset>
+        <fieldset class="sb-f" data-need="reach"><legend>Who could you sell to first?</legend><div class="sb-opts" data-name="reach" data-o="My followers|My clients or customers|Both|Starting from zero"></div></fieldset>
+        <fieldset class="sb-f" data-need="budget"><legend>When would you have the $5,000 ready?</legend><div class="sb-opts" data-name="budget" data-o="Now|Within 30 days|Later than that"></div></fieldset>
+        <button class="btn" type="button" id="sb-next">Next</button>
+      </div>
+      <div id="sb-s2" hidden>
+        <h3 tabindex="-1">Where can we reach you?</h3>
+        <div class="sb-two">
+          <div class="sb-f"><label for="sb-name">Your name</label><input class="input" id="sb-name" autocomplete="name"></div>
+          <div class="sb-f"><label for="sb-phone">Phone</label><input class="input" id="sb-phone" type="tel" autocomplete="tel" inputmode="tel"></div>
+          <div class="sb-f"><label for="sb-email">Email</label><input class="input" id="sb-email" type="email" autocomplete="email" inputmode="email"></div>
+          <div class="sb-f"><label for="sb-ig">Instagram <small>(optional)</small></label><input class="input" id="sb-ig" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="@yourname"></div>
+        </div>
+        <fieldset class="sb-f" data-need="day"><legend>What day works for a call?</legend><div class="sb-opts" id="sb-days" data-name="day"></div></fieldset>
+        <fieldset class="sb-f" data-need="time"><legend>What time is best?</legend><div class="sb-opts" data-name="time" data-o="Morning|Afternoon|Evening"></div></fieldset>
+        <div class="sb-hp" aria-hidden="true"><label>Leave this empty<input id="sb-honey" tabindex="-1" autocomplete="off"></label></div>
+        <div class="sb-row"><button class="btn btn--ghost" type="button" id="sb-back">Back</button><button class="btn" id="sb-send">Send my application</button></div>
+        <p class="sb-err" id="sb-fail" role="alert" hidden>That didn’t send. Try again, or call or text <a href="tel:+17144580055">714-458-0055</a>.</p>
+        <p class="sb-fine">By applying, you agree that we can call, text or email you about your brand. See our <a href="privacy.html">Privacy Policy</a>.</p>
+      </div>
+    </form>
+    <div class="sb-done" id="sb-done" hidden><h3 tabindex="-1">We got it.</h3><p id="sb-doneText"></p><p>Need to change something? Call or text <a href="tel:+17144580055">714-458-0055</a>.</p></div>
+  </div>
+  </div>
+  <dl class="sb-faq">
+    <div><dt>Do I need a website or a logo?</dt><dd>No. We build your store, and we can work from just your brand name.</dd></div>
+    <div><dt>Do I store or ship anything?</dt><dd>No. Inventory, fulfillment and shipping are handled for you.</dd></div>
+    <div><dt>Does the $5,000 guarantee sales?</dt><dd>No. It pays for your brand launch. Sales depend on your market, your audience and the work you put in. This is not a guarantee of income.</dd></div>
+  </dl>
+  </div></section>
+<!--sb:end-->
   <section class="section" id="build">
     <div class="wrap">
       <div class="starthead rv"><div class="section__head">
@@ -822,7 +924,7 @@ textarea.input.ob__notes{height:auto;min-height:96px;padding:12px 14px;resize:ve
     <div class="wrap">
       <div class="section__head rv">
         <h2>Your brand, connected to your website.</h2>
-        <p>Send us your brand details, choose how it plugs into the site you already have, and get a partner link with your referral code built in.</p>
+        <p>Already have a website? Send us your brand details, choose how it plugs into the site you already have, and get a partner link with your referral code built in. No website yet? <a href="#start" style="color:#fff">Apply here instead</a>.</p>
       </div>
       <div class="ob rv">
         <div class="ob__steps" role="tablist" aria-label="Partner onboarding steps">
@@ -1443,5 +1545,69 @@ $$(".rv").forEach(el => io.observe(el));
   });
 })();
 </script><!--aff:end-->
+<!--sb:start--><script>
+(() => {
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const MAILER = "https://peptech-mailer.snowy-frog-44c5.workers.dev/send/" + encodeURIComponent("wn.peptech@gmail.com"); // "brand intake" in Form also saves it to the affiliate dashboard
+
+// The visitor's brand name, sized to fit each label on one or two lines
+const pen = document.createElement("canvas").getContext("2d");
+function lines(t) {
+  const w = t.split(/\s+/); if (w.length < 2) return [t];
+  return w.slice(1).map((_, i) => [w.slice(0, i + 1).join(" "), w.slice(i + 1).join(" ")]).sort((a, b) => Math.max(...a.map(x => x.length)) - Math.max(...b.map(x => x.length)))[0];
+}
+function label() {
+  const l = lines($("#sb-brand").value.trim() || "Your brand"); pen.font = "700 100px Geist, sans-serif";
+  const wide = Math.max(...l.map(x => pen.measureText(x).width)) / 100;
+  $$(".sb-tag").forEach(t => { t.style.fontSize = Math.min(t.clientWidth * .9 / wide, t.clientHeight * .26) + "px"; t.replaceChildren(...l.map(x => Object.assign(document.createElement("span"), { textContent: x }))); });
+}
+$("#sb-brand").addEventListener("input", label); addEventListener("resize", label); document.fonts.ready.then(label); label();
+
+// Next six weekdays
+const days = []; for (let d = new Date(); days.length < 6;) { d.setDate(d.getDate() + 1); if (d.getDay() % 6) days.push(d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })); }
+$("#sb-days").dataset.o = days.join("|");
+$$(".sb-opts").forEach(b => b.append(...b.dataset.o.split("|").map(o => { const l = document.createElement("label"), i = Object.assign(document.createElement("input"), { type: "radio", name: b.dataset.name, value: o }); l.append(i, Object.assign(document.createElement("span"), { textContent: o })); return l; })));
+
+const NEED = { sell: "Pick what you want to sell.", reach: "Pick who you could sell to first.", budget: "Pick when you’d be ready.", day: "Pick a day for the call.", time: "Pick a time of day." };
+const picked = n => $(`#sb-form input[name="${n}"]:checked`)?.value;
+const FIELD = { name: [v => v, "Enter your name."], phone: [v => v.replace(/\D/g, "").length >= 10, "Enter a phone number with the area code."], email: [v => /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v), "Enter an email like name@gmail.com."] };
+function tell(box, input, msg) {
+  let e = box.querySelector(".sb-err"); input.toggleAttribute("aria-describedby", false);
+  if (input.matches(".input")) input.setAttribute("aria-invalid", !!msg);
+  if (!msg) return e?.remove();
+  if (!e) box.append(e = Object.assign(document.createElement("p"), { className: "sb-err", id: "err-" + (input.id || input.name) }));
+  e.textContent = msg; input.setAttribute("aria-describedby", e.id);
+}
+function check(step) {
+  const bad = [];
+  step.querySelectorAll(".sb-f").forEach(box => {
+    const n = box.dataset.need, i = box.querySelector("input"), rule = FIELD[i.id.replace("sb-", "")], ok = n ? picked(n) : !rule || rule[0](i.value.trim());
+    tell(box, i, ok ? "" : n ? NEED[n] : rule[1]); if (!ok) bad.push(i);
+  });
+  bad[0]?.focus(); return !bad.length;
+}
+$("#sb-form").addEventListener("input", e => { const box = e.target.closest(".sb-f"); if (box?.querySelector(".sb-err")) tell(box, box.querySelector("input"), ""); });
+const show = (a, b) => { $(a).hidden = true; $(b).hidden = false; $(b).querySelector("h3").focus({ preventScroll: true }); $(".sb-card").scrollIntoView({ block: "start" }); };
+$("#sb-next").onclick = () => check($("#sb-s1")) && show("#sb-s1", "#sb-s2");
+$("#sb-back").onclick = () => show("#sb-s2", "#sb-s1");
+
+// Put ?from=reel-name on the link in each post, and the application email says which one brought them
+const q = new URLSearchParams(location.search), from = (q.get("from") || [q.get("utm_source"), q.get("utm_campaign"), q.get("utm_content")].filter(Boolean).join(" / ") || (/instagram/i.test(document.referrer + navigator.userAgent) ? "Instagram" : "Not known")).slice(0, 80);
+$("#sb-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!$("#sb-s1").hidden) return $("#sb-next").click();
+  if ($("#sb-send").getAttribute("aria-busy") === "true" || !check($("#sb-s2"))) return;
+  const v = id => $("#sb-" + id).value.trim(), brand = v("brand") || "No brand name yet", fd = new FormData();
+  Object.entries({ _subject: `${picked("budget") === "Now" ? "READY NOW: " : ""}${v("name")} wants to start ${v("brand") || "a brand"}`, _replyto: v("email"), _honey: $("#sb-honey").value,
+    Form: "Quick application: brand intake", Name: v("name"), Phone: v("phone"), Email: v("email"), Instagram: v("ig"), "Call on": `${picked("day")}, ${picked("time").toLowerCase()} (${Intl.DateTimeFormat().resolvedOptions().timeZone})`,
+    Brand: brand, "Wants to sell": picked("sell"), "Can sell to": picked("reach"), "$5,000 ready": picked("budget"), "Came from": from, Page: location.origin + location.pathname }).forEach(([k, x]) => x && fd.append(k, x));
+  const b = $("#sb-send"); b.setAttribute("aria-busy", "true"); b.textContent = "Sending"; $("#sb-fail").hidden = true;
+  const ok = await fetch(MAILER, { method: "POST", headers: { Accept: "application/json" }, body: fd }).then(r => r.json()).then(j => String(j.success) === "true").catch(() => false);
+  b.removeAttribute("aria-busy"); b.textContent = "Send my application";
+  if (!ok) { $("#sb-fail").hidden = false; return; }
+  $("#sb-doneText").textContent = `Thanks, ${v("name").split(/\s+/)[0]}. You asked for a call on ${picked("day")} in the ${picked("time").toLowerCase()}. We’ll text you to confirm the time.`; show("#sb-form", "#sb-done");
+});
+})();
+</script><!--sb:end-->
 </body>
 </html>

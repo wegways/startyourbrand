@@ -72,16 +72,20 @@ footer{border-top:1px solid var(--line);padding-block:40px;font-size:15px;color:
 .calc output{display:block;font-size:clamp(24px,3vw,32px);line-height:1.25;font-weight:650;letter-spacing:-.02em;color:var(--ink);text-wrap:balance}.calc output+p{margin-top:18px}
 .ask{padding-left:22px;margin-top:24px}.ask li{margin-top:12px;padding-left:6px;max-width:64ch}.ask li::marker{color:var(--teal-ink);font-weight:600}
 @media(max-width:820px){.two,.calc{grid-template-columns:1fr}.calc input{max-width:none}.ways td:first-of-type{white-space:normal}}
+.hero img{aspect-ratio:5/4;object-fit:cover}.hero figcaption{margin-top:12px;font-size:16px;color:var(--muted)}.hero .checked{font-size:16px;line-height:1.6}
 </style>
 </head>
 <body>
 <header class="nav"><div class="wrap"><a class="logo" href="./" aria-label="PepTech home">Pep<b>Tech</b></a><a class="btn" href="./#start">Apply</a></div></header>
 <main>
-<section><div class="wrap">
-  <h1 style="max-width:16ch">What it costs to start a skin or hair brand</h1>
+<div class="wrap hero">
+  <div>
+  <h1>What it costs to start a skin or hair brand</h1>
   <p class="lead">It can cost under $200 or more than $10,000. The gap comes down to two things: how much of the work you do yourself, and whether you buy stock up front.</p>
   <p class="checked">We sell a done-for-you launch, so we have a stake in this. That's why every outside price below links to where we found it. Checked December 23, 2026.</p>
-</div></section>
+  </div>
+  <figure><img src="assets/labels/one-brand-whole-line.webp" width="1200" height="960" fetchpriority="high" alt="Shampoo, conditioner and hair serum bottles with matching labels that say Your brand"><figcaption>One name and one look across the line. That's what our launch builds.</figcaption></figure>
+</div>
 
 <section class="mist" id="ways"><div class="wrap">
   <h2>Three ways to do it</h2>
@@ -148,7 +152,18 @@ footer{border-top:1px solid var(--line);padding-block:40px;font-size:15px;color:
   <p style="margin-top:24px">If someone won't answer these in writing, keep looking.</p>
 </div></section>
 
-<section class="mist end" style="text-align:center"><div class="wrap"><h2>Want your full price?</h2><p>Tell us the name and what you'd like to sell. We'll go over the whole cost before you agree to anything.</p><a class="btn" href="./#start">Apply to start</a></div></section>
+<section class="mist" id="questions"><div class="wrap">
+  <h2>Questions people ask</h2>
+  <div class="faq">
+    <details><summary>Can I start with less than $5,000?</summary><p>Yes, but not with us. An app can get you going for under $200 if you're happy to do the work yourself. If you're still testing an idea, that may be the smarter first step.</p></details>
+    <details><summary>What do I keep paying after launch?</summary><p>More stock when you sell out, an ongoing fee for storage and shipping, and whatever you decide to spend on finding customers.</p></details>
+    <details><summary>How much stock do I need to begin?</summary><p>It depends on the products you pick. We go over the amount and the price on the call.</p></details>
+    <details><summary>When will I know my full price?</summary><p>On the call, before you agree to anything.</p></details>
+    <details><summary>Will I get my money back?</summary><p>Nobody can promise that. It depends on your price, your costs and how many people you can reach. Use <a href="#calculator">the calculator</a> to see how many you'd have to sell.</p></details>
+  </div>
+</div></section>
+
+<section class="end" style="text-align:center"><div class="wrap"><h2>Want your full price?</h2><p>Tell us the name and what you'd like to sell. We'll go over the whole cost before you agree to anything.</p><a class="btn" href="./#start">Apply to start</a></div></section>
 </main>
 <footer><div class="wrap">
   <nav aria-label="Footer"><a href="tel:+17144580055">714-458-0055</a><a href="mailto:wn.peptech@gmail.com">wn.peptech@gmail.com</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></nav>

@@ -676,6 +676,7 @@ textarea.input.ob__notes{height:auto;min-height:96px;padding:12px 14px;resize:ve
 .sb-card{background:#fff;border-radius:18px;padding:clamp(22px,3.2vw,40px);box-shadow:0 0 0 1px rgba(0,0,0,.05),0 20px 40px -24px rgba(30,33,42,.3);scroll-margin-top:84px}#start{scroll-margin-top:24px}
 .sb-card h3{font-size:24px;outline:none}.sb-card h3+*{margin-top:24px}.sb-card fieldset{border:0;padding:0;min-width:0;margin-inline:0}
 .sb-f{margin-bottom:26px}.sb-f small{font-weight:400;font-size:15px;color:var(--muted)}.sb-f .input{height:52px;font-size:17px}
+.sb-picks{margin:0 0 24px;padding:14px 16px;background:var(--mist);border-radius:var(--radius);font-size:16px;line-height:1.45}.sb-picks b{color:var(--ink);font-weight:600}.sb-picks a{color:var(--teal-ink);text-underline-offset:3px}
 .sb-opts{display:flex;flex-wrap:wrap;gap:10px}.sb-opts label{position:relative;cursor:pointer}.sb-opts input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0;width:100%;height:100%}
 .sb-opts span{display:flex;align-items:center;min-height:46px;padding:8px 17px;border:1px solid var(--line-2);border-radius:var(--radius);font-weight:500;font-size:16px;line-height:1.3;transition:background .15s,border-color .15s}
 .sb-opts label:hover span{border-color:var(--ink-2)}.sb-opts :checked+span{background:var(--teal-ink);border-color:var(--teal-ink);color:#fff}.sb-opts :focus-visible+span{outline:2px solid var(--teal);outline-offset:3px}
@@ -882,7 +883,8 @@ textarea.input.ob__notes{height:auto;min-height:96px;padding:12px 14px;resize:ve
     <form id="sb-form" novalidate>
       <div id="sb-s1">
         <h3 tabindex="-1">About your brand</h3>
-        <fieldset class="sb-f" data-need="sell"><legend>What do you want to sell?</legend><div class="sb-opts" data-name="sell" data-o="Skincare|Hair care|Something else|Not sure yet"></div></fieldset>
+        <p class="sb-picks" id="sb-picks" hidden>You picked <b id="sb-wares"></b>. <a id="sb-change" href="white-label-skin-hair-products">Change</a></p>
+        <fieldset class="sb-f" data-need="sell"><legend>What do you want to sell?</legend><div class="sb-opts" data-name="sell" data-o="Skincare|Hair care|Both|Something else|Not sure yet"></div></fieldset>
         <fieldset class="sb-f" data-need="reach"><legend>Who could you sell to first?</legend><div class="sb-opts" data-name="reach" data-o="My followers|My clients or customers|Both|Starting from zero"></div></fieldset>
         <fieldset class="sb-f" data-need="budget"><legend>When would you have the $5,000 ready?</legend><div class="sb-opts" data-name="budget" data-o="Now|Within 30 days|Later than that"></div></fieldset>
         <button class="btn" type="button" id="sb-next">Next</button>
@@ -1615,6 +1617,15 @@ $("#sb-back").onclick = () => show("#sb-s2", "#sb-s1");
 
 // Put ?from=reel-name on the link in each post, and the application email says which one brought them
 const q = new URLSearchParams(location.search), from = (q.get("from") || [q.get("utm_source"), q.get("utm_campaign"), q.get("utm_content")].filter(Boolean).join(" / ") || (/instagram/i.test(document.referrer + navigator.userAgent) ? "Instagram" : "Not known")).slice(0, 80);
+// Products ticked on the products page arrive as ?picks=shampoo,eye-cream. Anything not listed here is ignored.
+const WARES = new Map([["shampoo", "Hair care"], ["conditioner", "Hair care"], ["hair-serum", "Hair care"], ["hydrating-serum", "Skincare"], ["brightening-serum", "Skincare"], ["plumping-serum", "Skincare"], ["night-serum", "Skincare"], ["smoothing-serum", "Skincare"], ["daily-serum", "Skincare"], ["eye-cream", "Skincare"]]);
+const picks = [...new Set((q.get("picks") || "").split(","))].filter(p => WARES.has(p)), wares = picks.map(p => p.replace("-", " "));
+if (picks.length) {
+  $("#sb-wares").textContent = wares.length > 1 ? wares.slice(0, -1).join(", ") + " and " + wares.at(-1) : wares[0];
+  $("#sb-change").href = `white-label-skin-hair-products?picks=${picks.join()}#products`; $("#sb-picks").hidden = false;
+  const kinds = new Set(picks.map(p => WARES.get(p)));
+  $(`#sb-form input[name="sell"][value="${kinds.size > 1 ? "Both" : [...kinds][0]}"]`).checked = true;
+}
 // Only sent when they chose a setup and applied from there
 let setup = false; $("#planCta").addEventListener("click", () => setup = true);
 $("#sb-form").addEventListener("submit", async e => {
@@ -1624,7 +1635,7 @@ $("#sb-form").addEventListener("submit", async e => {
   const v = id => $("#sb-" + id).value.trim(), brand = v("brand") || "No brand name yet", fd = new FormData();
   Object.entries({ _subject: `${picked("budget") === "Now" ? "READY NOW: " : ""}${v("name")} wants to start ${v("brand") || "a brand"}`, _replyto: v("email"), _honey: $("#sb-honey").value,
     Form: "Quick application: brand intake", Name: v("name"), Phone: v("phone"), Email: v("email"), Instagram: v("ig"), "Call on": `${picked("day")}, ${picked("time").toLowerCase()} (${Intl.DateTimeFormat().resolvedOptions().timeZone})`,
-    Brand: brand, "Wants to sell": picked("sell"), "Can sell to": picked("reach"), "$5,000 ready": picked("budget"), "Wants us to run": setup ? [...document.querySelectorAll("#svcList [aria-pressed=true] .svc__t")].map(x => x.textContent).join(", ") : "", "Came from": from, Page: location.origin + location.pathname }).forEach(([k, x]) => x && fd.append(k, x));
+    Brand: brand, "Wants to sell": picked("sell"), "Products picked": wares.join(", "), "Can sell to": picked("reach"), "$5,000 ready": picked("budget"), "Wants us to run": setup ? [...document.querySelectorAll("#svcList [aria-pressed=true] .svc__t")].map(x => x.textContent).join(", ") : "", "Came from": from, Page: location.origin + location.pathname }).forEach(([k, x]) => x && fd.append(k, x));
   const b = $("#sb-send"); b.setAttribute("aria-busy", "true"); b.textContent = "Sending"; $("#sb-fail").hidden = true;
   const ok = await fetch(MAILER, { method: "POST", headers: { Accept: "application/json" }, body: fd }).then(r => r.json()).then(j => String(j.success) === "true").catch(() => false);
   b.removeAttribute("aria-busy"); b.textContent = "Send my application";

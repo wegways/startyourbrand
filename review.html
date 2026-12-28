@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Leave a review | Start Your Brand</title>
+<meta name="description" content="Tell us how it went working with Start Your Brand, good or bad.">
+<meta property="og:title" content="How did we do?">
+<meta property="og:description" content="Tell us how it went working with Start Your Brand. It takes about a minute.">
+<meta property="og:image" content="https://startyourbrand.app/assets/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<style>
+:root{--ink:#1E212A;--ink-2:#363B46;--muted:#5F6673;--line:#E1E5EA;--mist:#F4F6F8;--teal:#217F8C;--teal-ink:#1B6974;--teal-glow:#5FB6C2;--accent-ink:#B94F37;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{font:400 18px/1.6 Geist,ui-sans-serif,system-ui,sans-serif;color:var(--ink-2);background:#fff;-webkit-font-smoothing:antialiased}
+::selection{background:#CDE8EC;color:var(--ink)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+h1,h2,h3{color:var(--ink);text-wrap:balance;letter-spacing:-.03em;line-height:1.08}
+h1{font-size:clamp(40px,6.4vw,72px);font-weight:700}
+h2{font-size:clamp(30px,4vw,44px);font-weight:700}
+h3{font-size:22px;font-weight:650;letter-spacing:-.02em;line-height:1.25}
+p{max-width:64ch}h2+p,h1+p{margin-top:20px}p+p{margin-top:14px}
+a{color:var(--teal-ink);text-underline-offset:3px}
+img{max-width:100%;height:auto;display:block}
+.nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-size:24px;font-weight:700;letter-spacing:-.03em;color:var(--ink);text-decoration:none}.logo b{font-weight:700;color:var(--teal)}
+.btn{display:inline-block;background:var(--accent-ink);color:#fff;font-weight:600;text-decoration:none;border-radius:999px;padding:14px 26px;transition:background .2s}
+.btn:hover{background:#A3442F}.nav .btn{padding:9px 20px;font-size:16px}
+footer{border-top:1px solid var(--line);padding-block:40px;font-size:15px;color:var(--muted)}footer nav{display:flex;flex-wrap:wrap;gap:8px 24px;margin-bottom:20px}footer p{max-width:90ch}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+main{max-width:680px;margin:0 auto;padding:clamp(40px,7vw,80px) clamp(16px,4vw,40px) 96px}
+h1{font-size:clamp(38px,6vw,60px)}.lead{font-size:20px;line-height:1.5}
+form{margin-top:36px;display:grid;gap:26px}
+.field label,legend{display:block;padding:0;font-weight:600;color:var(--ink)}.hint{display:block;font-weight:400;font-size:16px;color:var(--muted)}
+.field input,.field select,.field textarea{width:100%;margin-top:8px;padding:13px 14px;font:400 18px/1.45 Geist,sans-serif;color:var(--ink);background:#fff;border:1.5px solid #858E9B;border-radius:10px;caret-color:var(--teal)}
+.field textarea{min-height:150px;resize:vertical}[aria-invalid=true]{border-color:var(--accent-ink)!important}
+fieldset{border:0;padding:0;min-width:0}fieldset label,.own{display:flex;gap:12px;align-items:flex-start;padding:8px 0;cursor:pointer}fieldset input,.own input{accent-color:var(--teal);width:20px;height:20px;margin-top:5px;flex:none}
+button.btn{border:0;font:600 18px/1.3 Geist,sans-serif;cursor:pointer;justify-self:start}button:disabled{opacity:.6;cursor:default}
+.bad{color:var(--accent-ink);font-weight:500}.bad:empty{display:none}.trap{position:absolute;left:-9999px}.fine{font-size:16px;color:var(--muted)}
+footer .wrap{max-width:680px}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap"><a class="logo" href="./" aria-label="PepTech home">Pep<b>Tech</b></a></div></header>
+<main>
+  <div id="ask">
+    <h1>How did we do?</h1>
+    <p class="lead">Tell us what it was like to work with Start Your Brand, good or bad. A sentence or two is plenty.</p>
+    <form id="review" novalidate>
+      <div class="field"><label for="words">Your review</label><textarea id="words" maxlength="2000" required></textarea></div>
+      <div class="field"><label for="how">How did you work with us?</label><select id="how" required><option value="">Pick one</option><option>You launched my brand</option><option>You store or ship my orders</option><option>I've only talked with you so far</option><option>I'm family, a friend or on your team</option><option>Something else</option></select></div>
+      <div class="field"><label for="name">Your name</label><input id="name" autocomplete="name" maxlength="80" required></div>
+      <div class="field"><label for="email">Email <span class="hint">Only so we can check it's you. We never show it.</span></label><input id="email" type="email" autocomplete="email" maxlength="120" required></div>
+      <div class="field"><label for="brand">Your brand or business <span class="hint">Optional</span></label><input id="brand" autocomplete="organization" maxlength="80"></div>
+      <fieldset id="show"><legend>Can we show it on our website?</legend>
+        <label><input type="radio" name="show" value="Yes, with my full name and brand">Yes, with my full name and brand</label>
+        <label><input type="radio" name="show" value="Yes, with my first name only">Yes, with my first name only</label>
+        <label><input type="radio" name="show" value="No, keep it private">No, keep it private</label>
+      </fieldset>
+      <label class="own"><input type="checkbox" id="own" required><span>This is true, it's my own experience, and nobody paid me or offered me anything to write it.</span></label>
+      <div class="trap" aria-hidden="true"><label>Leave this empty<input id="trap" tabindex="-1" autocomplete="off"></label></div>
+      <p class="bad" id="bad" role="alert"></p>
+      <button class="btn">Send my review</button>
+      <p class="fine">We may shorten a review, but we won't change what it means. Ask us any time and we'll take it down. See our <a href="privacy.html">Privacy Policy</a>.</p>
+    </form>
+  </div>
+  <div id="done" tabindex="-1" hidden><h1>Thank you.</h1><p class="lead">We got it, and we'll read every word. If something went wrong, we'll get in touch.</p></div>
+</main>
+<footer><div class="wrap"><nav aria-label="Footer"><a href="tel:+17144580055">714-458-0055</a><a href="mailto:wn.peptech@gmail.com">wn.peptech@gmail.com</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></nav><p>&copy; 2026 PepTech Partners. All rights reserved.</p></div></footer>
+<script>
+(() => {
+  const $ = id => document.getElementById(id), form = $("review"), bad = $("bad"), button = form.querySelector("button"), v = id => $(id).value.trim();
+  const wrong = () => [["words", v("words").length < 5, "Write a sentence about how it went."], ["how", !v("how"), "Pick how you worked with us."], ["name", !v("name"), "Add your name."], ["email", !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v("email")), "Check your email address."], ["show", !form.elements.show.value, "Tell us if we can show it."], ["own", !$("own").checked, "Tick the box if this is your own true experience."]].filter(x => { $(x[0]).toggleAttribute("aria-invalid", false); return x[1]; });
+  form.addEventListener("submit", async e => {
+    e.preventDefault(); const first = wrong()[0];
+    if (first) { bad.textContent = first[2]; const el = first[0] === "show" ? form.elements.show[0] : $(first[0]); el.setAttribute("aria-invalid", "true"); return el.focus(); }
+    bad.textContent = ""; button.disabled = true; button.textContent = "Sending";
+    const fd = new FormData(); Object.entries({ _subject: `Review from ${v("name")}`, _replyto: v("email"), _honey: $("trap").value, Review: v("words"), "How they worked with us": v("how"), Name: v("name"), Email: v("email"), Brand: v("brand"), "Show it on the website": form.elements.show.value, "Their own experience, not paid": "Yes" }).forEach(x => fd.append(...x));
+    const ok = await fetch("https://peptech-mailer.snowy-frog-44c5.workers.dev/send/wn.peptech%40gmail.com", { method: "POST", headers: { Accept: "application/json" }, body: fd }).then(r => r.json()).then(j => String(j.success) === "true").catch(() => false);
+    button.disabled = false; button.textContent = "Send my review";
+    if (!ok) { bad.textContent = "That didn't send. Try again, or text it to 714-458-0055."; return; }
+    $("ask").hidden = true; $("done").hidden = false; $("done").focus(); scrollTo(0, 0);
+  });
+})();
+</script>
+</body>
+</html>
